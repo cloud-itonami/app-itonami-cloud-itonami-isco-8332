@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-833-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8332",
+  "ontologySha256": "be86d68f80578217b42a63e2224a68acc8838404a1508384dba57a054aaa9602",
+  "ontologyMetadataSha256": "ffd678fda8e1bc58bd50fe0672e461e55b7a5a49e0f0f1baaaee90d01a64622a",
+  "sdkTreeSha256": "93bb53c7e539dcacad3754d3c9499199fbdef5e66bab67624f6a81b644b4cb72",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3cf55ef6501e019987126ed58a3f3697c23ceeb7540bda35549b2fe24ec5c376"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f82c5f8fad4a6fbfbffb55eb3beb8aa8e2dbcfdf965b62be68f339e29bf652c6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "182a1a8ab75e7dda9c445245dea686a9fabdd2c37380b2ad57eefe93d4802706"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorOverride.ts",
+      "sha256": "8ef9152b174d0c18356bd52c1bd92aa3985bc56f503033dbb7ca4c4169f78546"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateFreightRun.ts",
+      "sha256": "8fd5f733b60f4b5fb320e448e7198c317e837be4d1a6e41e0d2947bc0769a996"
+    },
+    {
+      "path": "sdk/ontology/actions/issueDeliveryReceipt.ts",
+      "sha256": "6424a1d9076adcf66ace511a6388d236773b41d3504e9beafc69535c2920efc2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDrivingAssist.ts",
+      "sha256": "5e3b1efaf8d563ccf0b941f9dbfabc1812ba7bbb02dd9c8adf6c3437c9a95122"
+    },
+    {
+      "path": "sdk/ontology/actions/resetDutyHourLedger.ts",
+      "sha256": "961782e195d1d6627d22d4b3d930d80a29fcf7f158aa9af56088198b220e4111"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4267dfc746ec89c8bef42347f0006aa9a7a89fd67293bd5d740c8feff5964790"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "18ffc145854ad9b5406c24cf64ac079d18c1019b5ad5449d70b420a4a83db543"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryReceipt.ts",
+      "sha256": "eed5a0eb3f074b1118ec12febaad41b23616da0064079efc021d729a242239b6"
+    },
+    {
+      "path": "sdk/ontology/objects/DrivingAssistRecord.ts",
+      "sha256": "766405184df9f4eb77c0c79a89591c526a7ef2958aed0ca5d507b7f1d60f2325"
+    },
+    {
+      "path": "sdk/ontology/objects/DutyHourLedger.ts",
+      "sha256": "99575c327e0595f3e433994fb5f906be7df6eb30c8db218ef42170f86369d9a1"
+    },
+    {
+      "path": "sdk/ontology/objects/FreightDriver.ts",
+      "sha256": "37ee358e20966eb4d210ea1d37ad8b7f29de23888a5a08d99155b74c0adc309e"
+    },
+    {
+      "path": "sdk/ontology/objects/FreightRun.ts",
+      "sha256": "2fcbe40452bc88beb9be77fe2e1ac25c4b06b57449fbb7cd3164a386b8dd9311"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "7b4732e49baf903646360688dd82f119e56c776aae3ce1cc8767b9c370996650"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
