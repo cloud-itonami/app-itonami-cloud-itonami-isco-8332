@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FreightRun } from './FreightRun.js';
+import type { Isco8332SchemeEntry } from './Isco8332SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeliveryReceipt {
+export namespace Isco8332Receipt {
   export type PropertyKeys =
-    | 'cargoIntegrityScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'proofOfDeliveryType'
-    | 'signatureHash'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly producingRun: $SingleLinkAccessor<FreightRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8332SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CargoIntegrityScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cargoIntegrityScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace DeliveryReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace DeliveryReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProofOfDeliveryType'
+     *   display name: 'ReceiptId'
      */
-    readonly proofOfDeliveryType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SignatureHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signatureHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace DeliveryReceipt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeliveryReceipt, DeliveryReceipt.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8332Receipt, Isco8332Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryReceipt.Props = keyof DeliveryReceipt.Props,
-  > = $Osdk.Instance<DeliveryReceipt, OPTIONS, K>;
+    K extends keyof Isco8332Receipt.Props = keyof Isco8332Receipt.Props,
+  > = $Osdk.Instance<Isco8332Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryReceipt.Props = keyof DeliveryReceipt.Props,
+    K extends keyof Isco8332Receipt.Props = keyof Isco8332Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeliveryReceipt extends $ObjectTypeDefinition {
+export interface Isco8332Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeliveryReceipt';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8332Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeliveryReceipt.ObjectSet;
-    props: DeliveryReceipt.Props;
-    linksType: DeliveryReceipt.Links;
-    strictProps: DeliveryReceipt.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DeliveryReceipt';
-    description: 'An immutable audit-ledger record confirming completion of a freight run delivery.';
-    displayName: 'Delivery Receipt';
+    objectSet: Isco8332Receipt.ObjectSet;
+    props: Isco8332Receipt.Props;
+    linksType: Isco8332Receipt.Links;
+    strictProps: Isco8332Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8332Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8332.';
+    displayName: 'ISCO-8332 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface DeliveryReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingRun: $ObjectMetadata.Link<FreightRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8332SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CargoIntegrityScore'
+       *   display name: 'CanonicalTargetId'
        */
-      cargoIntegrityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface DeliveryReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface DeliveryReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProofOfDeliveryType'
+       *   display name: 'ReceiptId'
        */
-      proofOfDeliveryType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface DeliveryReceipt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DeliveryReceipt';
+    rid: 'ri.Isco8332Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeliveryReceipt = {
+export const Isco8332Receipt = {
   type: 'object',
-  apiName: 'DeliveryReceipt',
+  apiName: 'Isco8332Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeliveryReceipt',
+    rid: 'ri.Isco8332Receipt',
   },
-} satisfies DeliveryReceipt & { internalDoNotUseMetadata: { rid: string } } as DeliveryReceipt;
+} satisfies Isco8332Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8332Receipt;

@@ -1,22 +1,16 @@
-export {
-  approveGovernorOverride,
-  initiateFreightRun,
-  issueDeliveryReceipt,
-  recordDrivingAssist,
-  resetDutyHourLedger,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DeliveryReceipt,
-  DrivingAssistRecord,
-  DutyHourLedger,
-  FreightDriver,
-  FreightRun,
-  GovernorPolicy,
+  RepositoryAnchor,
+  Isco8332ConceptNode,
+  Isco8332CrosswalkEdge,
+  Isco8332Receipt,
+  Isco8332SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

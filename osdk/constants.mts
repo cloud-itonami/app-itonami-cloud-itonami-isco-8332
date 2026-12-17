@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8332" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-833-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.freightdrivingoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8332" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8332" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Independent Freight Driving Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 8332 heavy-truck driver operations where an ADAS co-pilot performs physical driving under a governor-gated actor, with the operator retaining duty-hour and delivery records." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/freight-driving-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8332 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8332: cloud-itonami-isco-8332" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8332ToRepositoryAnchor",
+    "fromObject": "Isco8332SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8332ToCanonicalParent",
+    "fromObject": "Isco8332SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8332-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FreightDriver": "entityId",
-  "FreightRun": "entityId",
-  "DrivingAssistRecord": "entityId",
-  "GovernorPolicy": "entityId",
-  "DeliveryReceipt": "entityId",
-  "DutyHourLedger": "entityId"
+  "Isco8332SchemeEntry": "schemeEntryId",
+  "Isco8332ConceptNode": "conceptNodeId",
+  "Isco8332CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8332Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "initiate-freight-run": {
-    "objectType": "FreightRun",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8332SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-driving-assist": {
-    "objectType": "DrivingAssistRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco8332ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governor-override": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "entityId"
-  },
-  "issue-delivery-receipt": {
-    "objectType": "DeliveryReceipt",
-    "primaryKey": "entityId"
-  },
-  "reset-duty-hour-ledger": {
-    "objectType": "DutyHourLedger",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8332CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
